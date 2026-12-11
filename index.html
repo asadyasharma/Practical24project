@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieExpress - Online Food Ordering</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        section {
+            scroll-margin-top: 60px;
+        }
+
+        /* ---------- Switch between Login page and Main website (no JavaScript) ---------- */
+        #login-page {
+            display: block;
+        }
+
+        #main {
+            display: none;
+        }
+
+        body:has(#main:target, #home:target, #menu:target, #about:target, #contact:target) #main {
+            display: block;
+        }
+
+        body:has(#main:target, #home:target, #menu:target, #about:target, #contact:target) #login-page {
+            display: none;
+        }
+
+        /* ---------- Login page styles ---------- */
+        .login-wrap {
+            min-height: 100vh;
+            background: linear-gradient(to right, #fff0e0, #ffffff);
+        }
+
+        .login-card {
+            max-width: 430px;
+            width: 100%;
+            border: none;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-card .form-control:focus {
+            border-color: #ff6600;
+            box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25);
+        }
+
+        .login-card .form-check-input:checked {
+            background-color: #ff6600;
+            border-color: #ff6600;
+        }
+
+        .login-link {
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link:hover {
+            color: #cc5200;
+            text-decoration: underline;
+        }
+
+        /* ---------- Main website styles ---------- */
+        .my-navbar {
+            background-color: #ff6600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .my-navbar .nav-link {
+            color: white;
+        }
+
+        .my-navbar .nav-link:hover {
+            color: #ffe0b3;
+        }
+
+        #menu-check {
+            display: none;
+        }
+
+        .home-section {
+            background: linear-gradient(to right, #fff0e0, #ffffff);
+            padding: 70px 0;
+        }
+
+        .home-section h1 {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .orange-text {
+            color: #ff6600;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: #ff6600;
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .btn-orange {
+            background-color: #ff6600;
+            color: white;
+            border-radius: 25px;
+            padding: 8px 22px;
+        }
+
+        .btn-orange:hover {
+            background-color: #cc5200;
+            color: white;
+        }
+
+        .box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .box:hover {
+            background-color: #fff0e0;
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            font-size: 40px;
+        }
+
+        .offer {
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            height: 100%;
+        }
+
+        .offer-one {
+            background: linear-gradient(45deg, #ff6600, #ff9933);
+        }
+
+        .offer-two {
+            background: linear-gradient(45deg, #d63031, #ff7675);
+        }
+
+        .light-section {
+            background-color: #fafafa;
+        }
+
+        .food-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .food-img {
+            height: 190px;
+            object-fit: cover;
+            background-color: #ffe0c2;
+        }
+
+        .price {
+            color: #ff6600;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        details {
+            background-color: white;
+            border: 1px solid #ffd1a8;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        summary {
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        details p {
+            margin: 10px 0 0;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+        }
+
+        footer a {
+            color: #ffb380;
+            text-decoration: none;
+        }
+
+        @media (max-width: 991px) {
+            #menu-check:checked~#menu-links {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .home-section {
+                text-align: center;
+                padding: 35px 0;
+            }
+
+            .home-section h1 {
+                font-size: 28px;
+            }
+
+            .banner-img {
+                height: 230px;
+            }
+
+            .food-img {
+                height: 220px;
+            }
+
+            .login-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== PAGE 1 : LOGIN PAGE ===================== -->
+    <div id="login-page">
+        <div class="login-wrap d-flex align-items-center justify-content-center p-3">
+            <div class="card login-card">
+                <div class="text-center mb-3">
+                    <div class="icon">🍔</div>
+                    <h3 class="orange-text fw-bold mb-1">FoodieExpress</h3>
+                    <h5 class="mb-1">Welcome Back!</h5>
+                    <p class="text-muted mb-0">Login to order your favourite food.</p>
+                </div>
+
+                <!-- After clicking Login, the main website opens (#main) -->
+                <form action="#main">
+                    <label for="login-email" class="form-label">Email</label>
+                    <input type="email" id="login-email" class="form-control mb-3"
+                        placeholder="Enter your email" required>
+
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control mb-3"
+                        placeholder="Enter your password" minlength="6" required>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input type="checkbox" id="remember" class="form-check-input">
+                            <label for="remember" class="form-check-label">Remember me</label>
+                        </div>
+                        <a href="#login-page" class="login-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-orange w-100">Login</button>
+                </form>
+
+                <p class="text-center text-muted mt-3 mb-0">
+                    New here? <a href="#login-page" class="login-link">Create an account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===================== PAGE 2 : MAIN WEBSITE ===================== -->
+    <div id="main">
+
+        <nav class="navbar navbar-expand-lg navbar-dark my-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#home">🍔 FoodieExpress</a>
+
+                <input type="checkbox" id="menu-check">
+                <label for="menu-check" class="navbar-toggler">
+                    <span class="navbar-toggler-icon"></span>
+                </label>
+
+                <div class="collapse navbar-collapse" id="menu-links">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#menu">Food Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#login-page">Logout</a></li>
+                    </ul>
+                    <a href="#menu" class="btn btn-light ms-lg-3">Order Now</a>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home" class="home-section">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-6">
+                        <span class="badge bg-warning text-dark mb-3">🚀 Fast Delivery</span>
+                        <h1>Delicious Food Delivered To <span class="orange-text">Your Doorstep</span></h1>
+                        <p class="text-muted">Online food ordering lets you choose your favourite food from home.
+                            Explore our menu, check the prices and order in a few easy steps.</p>
+                        <a href="#menu" class="btn btn-orange">Order Now</a>
+                        <a href="#about" class="btn btn-outline-dark rounded-pill ms-2">Know More</a>
+
+                        <img src="https://weeattogether.com/wp-content/uploads/2018/02/6-Amazing-Food-Photography-Tricks-You-Need-To-Know-Pancakes.jpg" class="img-fluid rounded mt-3 d-block" alt="Food offer">
+                    </div>
+                    <div class="col-md-6">
+                        <img src="https://weeattogether.com/wp-content/uploads/2018/02/6-Amazing-Food-Photography-Tricks-You-Need-To-Know-Pancakes.jpg" class="banner-img" alt="Tasty food">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5 text-center">
+            <h2 class="section-title">Food Categories</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🍕</div>Pizza</div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🍔</div>Burgers</div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🍛</div>Indian Food</div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🍜</div>Chinese Food</div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🍰</div>Desserts</div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="box"><div class="icon">🥤</div>Beverages</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container pb-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="offer offer-one">
+                        <h3>🎉 20% OFF</h3>
+                        <p>On your first order above ₹299.</p>
+                        <a href="#menu" class="btn btn-light rounded-pill">Order Now</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="offer offer-two">
+                        <h3>🚚 Free Delivery</h3>
+                        <p>On all orders above ₹499.</p>
+                        <a href="#menu" class="btn btn-light rounded-pill">Explore Menu</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="light-section py-5">
+            <div class="container">
+                <h2 class="section-title">Our Food Menu</h2>
+                <div class="row g-4">
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSar7XDCrX0RLuyBP72oMUH6r8dRTeW3sODOO4c_A57iaGuSu-sX0uT_vt7&s=10" class="card-img-top food-img" alt="Margherita Pizza">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Margherita Pizza</h5>
+                                <span class="badge bg-success mb-2">★ 4.5</span>
+                                <p class="card-text text-muted">Classic pizza with tomato sauce and cheese.</p>
+                                <p class="price">₹199</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://www.recipetineats.com/tachyon/2022/08/Stack-of-cheeseburgers.jpg" class="card-img-top food-img" alt="Cheese Burger">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cheese Burger</h5>
+                                <span class="badge bg-success mb-2">★ 4.3</span>
+                                <p class="card-text text-muted">Soft bun with a crispy patty and cheese slice.</p>
+                                <p class="price">₹129</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiL-aW_zKzp27MM6nzk-qzWKtNaLm13dKrrVAF6d2XWw&s=10" class="card-img-top food-img" alt="Veg Biryani">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Veg Biryani</h5>
+                                <span class="badge bg-success mb-2">★ 4.6</span>
+                                <p class="card-text text-muted">Basmati rice cooked with vegetables and spices.</p>
+                                <p class="price">₹179</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi8sghytdAMJog5SLbRw_2p-SYrlVMEHGIeDODhJdYKg&s=10" class="card-img-top food-img" alt="White Sauce Pasta">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">White Sauce Pasta</h5>
+                                <span class="badge bg-success mb-2">★ 4.4</span>
+                                <p class="card-text text-muted">Creamy pasta with fresh vegetables and herbs.</p>
+                                <p class="price">₹169</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3PRCc1_w5JQxds7zv3UWHNHVt2d3ExM-OqREcYfGDUg&s=10" class="card-img-top food-img" alt="Masala Dosa">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Masala Dosa</h5>
+                                <span class="badge bg-success mb-2">★ 4.7</span>
+                                <p class="card-text text-muted">Crispy dosa filled with potato masala.</p>
+                                <p class="price">₹99</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://i.pinimg.com/474x/86/5b/1f/865b1f30b9a002622f645af8f8c63d95.jpg" class="card-img-top food-img" alt="French Fries">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">French Fries</h5>
+                                <span class="badge bg-success mb-2">★ 4.2</span>
+                                <p class="card-text text-muted">Golden and crispy fries with a little salt.</p>
+                                <p class="price">₹89</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj9aaXXjye-phzskQW76TcRne8dNXaKfjwZWRS6ADC7g&s=10" class="card-img-top food-img" alt="Chocolate Cake">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Chocolate Cake</h5>
+                                <span class="badge bg-success mb-2">★ 4.8</span>
+                                <p class="card-text text-muted">Soft and rich cake for chocolate lovers.</p>
+                                <p class="price">₹149</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card food-card h-100">
+                            <img src="https://weeattogether.com/wp-content/uploads/2018/02/6-Amazing-Food-Photography-Tricks-You-Need-To-Know-Multiply-Your-Props.jpg" class="card-img-top food-img" alt="Cold Coffee">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cold Coffee</h5>
+                                <span class="badge bg-success mb-2">★ 4.5</span>
+                                <p class="card-text text-muted">Chilled coffee blended with milk and ice cream.</p>
+                                <p class="price">₹110</p>
+                                <a href="#contact" class="btn btn-orange">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5 text-center">
+            <h2 class="section-title">How To Order</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">📋</div>
+                        <h5>1. Choose Food</h5>
+                        <p class="text-muted">Pick your favourite item from the menu.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">📝</div>
+                        <h5>2. Send Order</h5>
+                        <p class="text-muted">Fill the form with the food name and address.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">🛵</div>
+                        <h5>3. Get Delivery</h5>
+                        <p class="text-muted">Your food reaches your doorstep.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="light-section py-5 text-center">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="box">
+                            <div class="icon">🥗</div>
+                            <h5>Fresh Food</h5>
+                            <p class="text-muted">Made with fresh ingredients.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="box">
+                            <div class="icon">⚡</div>
+                            <h5>Quick Delivery</h5>
+                            <p class="text-muted">Hot food delivered on time.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="box">
+                            <div class="icon">💰</div>
+                            <h5>Low Prices</h5>
+                            <p class="text-muted">Tasty meals that fit your budget.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="box">
+                            <div class="icon">🧼</div>
+                            <h5>Clean Kitchen</h5>
+                            <p class="text-muted">Food is cooked with proper hygiene.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5 text-center">
+            <h2 class="section-title">Combo Meals</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">🍔🍟</div>
+                        <h5>Burger Combo</h5>
+                        <p class="text-muted">Cheese Burger + French Fries</p>
+                        <p class="price">₹199</p>
+                        <a href="#contact" class="btn btn-orange">Order Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">🍕🥤</div>
+                        <h5>Pizza Combo</h5>
+                        <p class="text-muted">Margherita Pizza + Cold Coffee</p>
+                        <p class="price">₹279</p>
+                        <a href="#contact" class="btn btn-orange">Order Now</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box">
+                        <div class="icon">🍛🍰</div>
+                        <h5>Meal Combo</h5>
+                        <p class="text-muted">Veg Biryani + Chocolate Cake</p>
+                        <p class="price">₹299</p>
+                        <a href="#contact" class="btn btn-orange">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container pb-5">
+            <h2 class="section-title">Common Questions</h2>
+
+            <details>
+                <summary>How can I order food?</summary>
+                <p>Choose a food item and write its name and your address in the contact form.</p>
+            </details>
+
+            <details>
+                <summary>What are your timings?</summary>
+                <p>We are open from 10:00 AM to 10:00 PM.</p>
+            </details>
+
+            <details>
+                <summary>Is delivery free?</summary>
+                <p>Delivery is free on orders above ₹499.</p>
+            </details>
+
+            <details>
+                <summary>Can I pay online?</summary>
+                <p>Yes online payment is available via gpay , card or other upi services.</p>
+            </details>
+        </section>
+
+        <section id="about" class="light-section py-5 text-center">
+            <div class="container">
+                <h2 class="section-title">About Us</h2>
+                <p>FoodieExpress provides customers with an easy way to explore food options and
+                    place food orders online. You can see different categories, check prices and
+                    choose the food you like from the comfort of your home.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="py-5">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="row g-4">
+                    <div class="col-md-7">
+                        <div class="card food-card p-4">
+                            <form action="#contact">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" id="name" class="form-control mb-3" placeholder="Enter your name"
+                                    required>
+
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" class="form-control mb-3" placeholder="Enter your email"
+                                    required>
+
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" class="form-control mb-3" rows="4"
+                                    placeholder="Food name and delivery address" required></textarea>
+
+                                <button type="submit" class="btn btn-orange w-100">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="offer offer-one">
+                            <h4>Contact Information</h4>
+                            <p>📍 Chandigarh , India</p>
+                            <p>📞 +91 XXXXX XXXXX</p>
+                            <p>✉️ support@foodieexpress.example</p>
+                            <p>🕒 10:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-4">
+            <div class="container">
+                <h5 class="orange-text">🍔 FoodieExpress</h5>
+                <p>
+                    <a href="#home">Home</a> |
+                    <a href="#menu">Food Menu</a> |
+                    <a href="#about">About Us</a> |
+                    <a href="#contact">Contact Us</a> |
+                    <a href="#login-page">Logout</a>
+                </p>
+                <p>📞 +91 XXXXX XXXXX | ✉️ support@foodieexpress.example</p>
+                <p class="mb-0">&copy; 2026 FoodieExpress. College Project.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
